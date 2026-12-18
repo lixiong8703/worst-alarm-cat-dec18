@@ -163,13 +163,22 @@ export function drawScene(): Canvas {
   // ---------- the alarm clock (small, left, losing its mind) ----------
   const CX = 222, CY = 628, CR = 112;
   g.ellipse(CX + 6, 912, 150, 30, hex("#2c1f3d"), 0.65); // shadow
-  // overturned bucket + spilt water: already tried that. Cat stayed dry.
-  g.ellipse(96, 926, 86, 20, hex("#7cc4e8"), 0.85);
-  g.ellipse(150, 940, 52, 14, hex("#a8dcf2"), 0.85);
-  g.poly([[52, 852], [128, 852], [112, 918], [68, 918]], hex("#5b8dd9"));
-  g.poly([[52, 852], [128, 852], [122, 884], [58, 884]], hex("#7aa8e8"));
-  g.ellipse(90, 852, 39, 11, hex("#dce9f5"));
-  g.arc(90, 858, 42, Math.PI * 1.05, Math.PI * 1.95, 7, hex("#3d6db3"));
+  // big overturned bucket + spilt water: already tried that. Cat stayed dry.
+  g.ellipse(84, 942, 112, 24, hex("#7cc4e8"), 0.9); // puddle
+  g.ellipse(166, 958, 60, 15, hex("#a8dcf2"), 0.9);
+  g.ellipse(70, 936, 66, 15, hex("#a8dcf2"), 0.8);
+  for (const [dx, dy, r] of [[196, 932, 8], [232, 948, 6], [150, 916, 6]] as const)
+    g.circle(dx, dy, r, hex("#a8dcf2"), 0.85); // splashes that fell short
+  g.poly([[10, 816], [130, 816], [114, 936], [26, 936]], INK); // bucket outline
+  g.poly([[16, 822], [124, 822], [108, 930], [32, 930]], hex("#5b8dd9"));
+  g.poly([[16, 822], [124, 822], [118, 870], [22, 870]], hex("#7aa8e8")); // band
+  g.poly([[84, 822], [124, 822], [108, 930], [84, 930]], hex("#4a76c4"), 0.65); // shade
+  g.ellipse(70, 822, 55, 15, INK);
+  g.ellipse(70, 820, 50, 12, hex("#dce9f5")); // empty rim
+  g.ellipse(70, 820, 38, 8, hex("#9db8d9")); // hollow inside
+  g.arc(70, 830, 58, Math.PI * 1.04, Math.PI * 1.96, 9, hex("#3d6db3")); // handle
+  g.drop(142, 884, 11, hex("#7cc4e8")); // last drips off the rim
+  g.drop(128, 916, 9, hex("#7cc4e8"));
 
   // legs: one planted, one kicking the air in frustration
   g.line(CX - 52, CY + 96, CX - 78, 884, 26, INK);
@@ -184,15 +193,13 @@ export function drawScene(): Canvas {
   g.arc(CX + 118, CY + 216, 52, -0.5, 0.9, 7, GOLD, 0.85);
   g.arc(CX + 118, CY + 216, 74, -0.35, 0.75, 6, GOLD, 0.55);
 
-  // left arm raised, mallet about to whack its own bell
-  g.curve(CX - 96, CY - 6, CX - 168, CY - 70, CX - 142, CY - 168, 30, INK);
-  g.curve(CX - 96, CY - 6, CX - 168, CY - 70, CX - 142, CY - 168, 21, RED);
-  g.line(CX - 142, CY - 168, CX - 104, CY - 238, 15, hex("#8a5a34")); // mallet handle
-  g.rrect(CX - 142, CY - 292, 76, 58, 24, INK);
-  g.rrect(CX - 137, CY - 287, 66, 48, 20, hex("#b07a45"));
-  g.rrect(CX - 137, CY - 287, 66, 18, 9, hex("#c98f57"));
-  g.circle(CX - 142, CY - 168, 21, INK);
-  g.circle(CX - 142, CY - 168, 16, hex("#ffd9a0")); // glove hand
+  // left arm swinging a mallet that is landing ON its own left bell
+  g.curve(CX - 96, CY - 6, CX - 172, CY - 40, 58, 520, 30, INK);
+  g.curve(CX - 96, CY - 6, CX - 172, CY - 40, 58, 520, 21, RED);
+  g.line(58, 520, 90, 460, 21, INK); // mallet handle (head drawn over the bell below)
+  g.line(58, 520, 90, 460, 14, hex("#8a5a34"));
+  g.circle(58, 520, 21, INK);
+  g.circle(58, 520, 16, hex("#ffd9a0")); // glove hand gripping the handle
 
   // bells, rattling so hard they leave ghost copies
   for (const s of [-1, 1]) {
@@ -214,6 +221,18 @@ export function drawScene(): Canvas {
   g.line(CX, CY - 104, CX + 30, CY - 158, 13, GOLD_D, 0.45);
   g.line(CX, CY - 104, CX, CY - 164, 13, GOLD_D);
   g.circle(CX, CY - 170, 17, RED);
+  // mallet head landing ON the left bell, drawn over it so the contact reads
+  g.ellipse(100, 448, 47, 33, INK, 1, 0.65);
+  g.ellipse(100, 448, 41, 27, hex("#b07a45"), 1, 0.65);
+  g.ellipse(86, 434, 24, 13, hex("#c98f57"), 1, 0.65); // head highlight
+  g.line(78, 424, 118, 466, 7, hex("#8a5a34"), 0.8); // wood grain
+  // impact starburst at the contact point
+  for (const [x1, y1, x2, y2] of [[138, 448, 136, 416], [152, 458, 170, 434],
+                                  [128, 442, 112, 414]] as const)
+    g.line(x1, y1, x2, y2, 8, GOLD, 0.95); // short strike rays
+  g.star(140, 472, 30, GOLD);
+  g.star(140, 472, 16, WHITE);
+  g.star(186, 424, 11, GOLD, 0.9);
 
   // body: red rim, cream face, tick dots only (no digits)
   g.circle(CX, CY, CR + 8, INK);
@@ -244,8 +263,8 @@ export function drawScene(): Canvas {
   g.circle(CX - 72, CY + 30, 17, hex("#ffb09a"), 0.9); // strained cheeks
   g.circle(CX + 72, CY + 30, 17, hex("#ffb09a"), 0.9);
   // sweat flying off in every direction
-  for (const [dx, dy, s] of [[-132, -52, 15], [-118, 44, 12], [128, -70, 14],
-                             [138, 30, 11], [-70, -150, 12], [76, -158, 13]] as const)
+  for (const [dx, dy, s] of [[-140, -30, 14], [-118, 44, 12], [128, -70, 14],
+                             [138, 30, 11], [76, -158, 13]] as const)
     g.drop(CX + dx, CY + dy, s, hex("#7cc4e8"));
 
   // right arm: megaphone angled up at the cat's paw-plugged ear,
